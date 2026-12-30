@@ -47,3 +47,36 @@
   .header button:hover {
     background-color: #cc0099;
   }
+
+/* Tablet */
+@media (max-width: 768px) {
+  .header {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    padding: 8px 15px;
+  }
+
+  .header h1 {
+    font-size: 35px;
+    margin-left: 2%;
+  }
+
+  .header button {
+    width: 90px;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .header button {
+    width: 75px;
+    font-size: 0.75rem;
+    padding: 6px 8px;
+  }
+}

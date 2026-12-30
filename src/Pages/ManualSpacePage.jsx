@@ -101,11 +101,11 @@ const ManualSpacePage = () => {
               </div>
               <div className="tip">Tips: Adjust the sound as you like ◡̈</div>
             </div>
+            <div className="manual-space-overlay-container" onClick={navigateToAutoSpace}>
+              <button className="auto-switch-button">Switch to Auto Space</button>
+            </div>
           </div>
         </div>
-        <div className="manual-space-overlay-container" onClick={navigateToAutoSpace}>
-            <button className="auto-switch-button">Switch to Auto Space</button>
-          </div>
       </div>
     </div>   
   );

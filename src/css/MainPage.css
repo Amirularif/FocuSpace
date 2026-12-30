@@ -39,7 +39,7 @@
     letter-spacing: 10px; 
     color: white; 
     margin-bottom: 1%;
-    margin-top: 5%; 
+    margin-top: 10%; 
   }
 
   .main-page h1 {
@@ -54,7 +54,7 @@
     font-size: 1.5rem; 
     font-style: italic;
     color: white; 
-    margin-bottom: 25%; 
+    margin-bottom: 15%; 
   }
 
   .main-page .get-started-button {
@@ -93,6 +93,55 @@
   .signup-button:hover {
     background-color: #cc0099;
   }
-  
 
-  
+/* Tablet */
+@media (max-width: 768px) {
+  .main-page .content-container {
+    flex-direction: column-reverse;
+    width: 85%;
+    height: auto;
+    padding-bottom: 5%;
+  }
+
+  .main-page h1 {
+    font-size: 45px;
+    letter-spacing: 6px;
+  }
+
+  .main-page .welcome {
+    letter-spacing: 6px;
+    margin-top: 15%;
+  }
+
+  .main-page .tagline {
+    font-size: 1.2rem;
+    margin-bottom: 10%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .main-page .content-container {
+    width: 92%;
+    flex-direction: column-reverse;
+  }
+
+  .main-page h1 {
+    font-size: 32px;
+    letter-spacing: 4px;
+  }
+
+  .main-page .welcome {
+    font-size: 16px;
+    letter-spacing: 4px;
+  }
+
+  .main-page .tagline {
+    font-size: 1rem;
+  }
+
+  .main-page .get-started-button {
+    width: 120px;
+    font-size: 0.9rem;
+  }
+}

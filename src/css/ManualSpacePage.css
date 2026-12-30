@@ -111,10 +111,10 @@
 
   .manual-space-overlay-container {
     position: absolute;
-    top: 633px;
-    left: 726px;
-    width: 775px;
-    height: 89px;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: rgba(130, 130, 130, 0.2);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(5px);
@@ -139,6 +139,54 @@
   }
   
   .auto-switch-button:hover {
-    background-color: #cc0099; 
+    background-color: #cc0099;
   }
-  
+
+/* Tablet */
+@media (max-width: 768px) {
+  .manual-space-page {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .manual-space-page .content-container {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    height: auto;
+    padding-bottom: 10%;
+  }
+
+  .manual-space-media-player-container {
+    margin-left: 0;
+    margin-top: 5%;
+    width: 90%;
+    height: auto;
+    padding-bottom: 20px;
+  }
+
+  .manual-space-time-container {
+    margin-top: 5%;
+    width: 90%;
+    height: auto;
+    padding-bottom: 30px;
+  }
+
+  .time-display {
+    font-size: 75px;
+    letter-spacing: 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .time-display {
+    font-size: 50px;
+    letter-spacing: 5px;
+  }
+
+  .manual-space-time-container .manual-space-title {
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+}

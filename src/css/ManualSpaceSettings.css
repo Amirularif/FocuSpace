@@ -111,4 +111,42 @@
   .manual-space-settings button:hover {
     background-color: #cc0099;
   }
-  
+
+/* Tablet */
+@media (max-width: 768px) {
+  .manual-space-settings .content-container {
+    width: 85%;
+    height: auto;
+    padding-bottom: 5%;
+  }
+
+  .manual-space-settings h1 {
+    font-size: 45px;
+    letter-spacing: 6px;
+  }
+
+  .manual-space-settings .tip {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
+  .manual-space-settings input[type="text"] {
+    width: 85%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .manual-space-settings .content-container {
+    width: 92%;
+  }
+
+  .manual-space-settings h1 {
+    font-size: 32px;
+    letter-spacing: 4px;
+  }
+
+  .manual-space-settings h2 {
+    font-size: 18px;
+  }
+}

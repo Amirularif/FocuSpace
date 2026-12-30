@@ -124,4 +124,42 @@
     background-color: transparent;
     color: white;
   }
-  
+
+/* Tablet */
+@media (max-width: 768px) {
+  .auto-space-settings .content-container {
+    width: 85%;
+    height: auto;
+    padding-bottom: 5%;
+  }
+
+  .auto-space-settings h1 {
+    font-size: 45px;
+    letter-spacing: 6px;
+  }
+
+  .auto-space-settings .tip {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
+  .auto-space-settings input[type="text"] {
+    width: 85%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .auto-space-settings .content-container {
+    width: 92%;
+  }
+
+  .auto-space-settings h1 {
+    font-size: 32px;
+    letter-spacing: 4px;
+  }
+
+  .auto-space-settings h2 {
+    font-size: 18px;
+  }
+}

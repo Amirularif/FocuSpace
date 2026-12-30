@@ -100,12 +100,12 @@ const AutoSpacePage = () => {
         <div className="media-player-container">
           <div className="media-players">
             {sounds.map((sound, index) => (
-              <MediaPlayer key={index} title={sound.title} src={sound.src} />     
+              <MediaPlayer key={index} title={sound.title} src={sound.src} />
             ))}
           </div>
-        </div>
-        <div className="overlay-container" onClick={navigateToManualSpace}>
-          <button className="manual-switch-button">Switch to Manual Space</button>
+          <div className="overlay-container" onClick={navigateToManualSpace}>
+            <button className="manual-switch-button">Switch to Manual Space</button>
+          </div>
         </div>
         <div className="time-container">
           <h1 className="title">Auto &nbsp;Space</h1>

@@ -82,9 +82,44 @@
   }
 
   .choose-space .back-button:hover {
-    background-color: transparent; 
+    background-color: transparent;
   }
-  
-  
-  
-  
+
+/* Tablet */
+@media (max-width: 768px) {
+  .choose-space .content-container {
+    width: 85%;
+    height: auto;
+    padding-bottom: 5%;
+  }
+
+  .choose-space h1 {
+    font-size: 45px;
+    letter-spacing: 6px;
+  }
+
+  .choose-space p {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .choose-space button {
+    width: 180px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .choose-space .content-container {
+    width: 92%;
+  }
+
+  .choose-space h1 {
+    font-size: 32px;
+    letter-spacing: 4px;
+  }
+
+  .choose-space p {
+    font-size: 1rem;
+  }
+}
