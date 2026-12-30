@@ -1,33 +1,28 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import '../css/ManualSpaceSettings.css';
+import DurationPicker, { DEFAULT_MINUTES } from '../Components/DurationPicker';
+import { useSession } from '../context/SessionContext';
+import '../css/Settings.css';
 
 const ManualSpaceSettings = () => {
-  const [duration, setDuration] = useState('');
+  const [duration, setDuration] = useState(DEFAULT_MINUTES);
+  const { startSession } = useSession();
   const navigate = useNavigate();
 
-  const handleDurationChange = (e) => {
-    setDuration(e.target.value);
-  };
-
   const handleSubmit = () => {
-    navigate('/manual-space-page', { state: { duration } });
+    startSession(duration);
+    navigate('/manual-space-page');
   };
 
   return (
-    <div className="manual-space-settings">
-      <div className="content-container">
-        <button className="back-button" onClick={() => navigate(-1)}>←</button>
+    <div className="card-page settings-page">
+      <div className="card">
+        <button className="back-button" aria-label="Back" onClick={() => navigate('/choose-space')}>←</button>
         <h1>FocuSpace</h1>
-        <h2>How long you planning to do?</h2>
-        <input
-          type="text"
-          value={duration}
-          onChange={handleDurationChange}
-          placeholder="30 minutes or 1 hour.."
-        />
+        <h2>How long are you planning to work?</h2>
+        <DurationPicker value={duration} onChange={setDuration} />
         <p className="tip">Tips: It's about utilizing the time, 30 minutes of focus work is better than 1 hour of non focus work</p>
-        <button onClick={handleSubmit}>Done &nbsp; →</button>
+        <button className="btn next-button" onClick={handleSubmit}>Done &nbsp;→</button>
       </div>
     </div>
   );

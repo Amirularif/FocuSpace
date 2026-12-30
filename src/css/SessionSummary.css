@@ -1,0 +1,36 @@
+.session-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.session-summary p {
+  margin: 0;
+}
+
+.summary-time {
+  font-size: clamp(42px, min(10vw, 14vh), 92px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.summary-caption {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.summary-bar {
+  width: 100%;
+  max-width: 360px;
+  height: 8px;
+  margin: 16px 0 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--track);
+}
+
+.summary-bar span {
+  display: block;
+  height: 100%;
+  background-color: var(--highlight);
+}

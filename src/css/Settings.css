@@ -1,0 +1,50 @@
+.settings-page h2 {
+  margin: 0 0 20px;
+  font-size: clamp(19px, 5vw, 25px);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.environments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.environment {
+  padding: 5px 5px 8px;
+  border: 2px solid var(--panel-line);
+  border-radius: 10px;
+  background: transparent;
+  letter-spacing: 0.5px;
+}
+
+.environment:hover,
+.environment[aria-pressed='true'] {
+  border-color: var(--highlight);
+}
+
+.environment[aria-pressed='true'] {
+  color: var(--highlight);
+  font-weight: 600;
+}
+
+.environment-image {
+  display: block;
+  height: clamp(60px, 13vh, 100px);
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background-position: center;
+  background-size: cover;
+}
+
+.settings-page .tip {
+  max-width: 400px;
+  margin: 20px 0 28px;
+}
+
+.next-button {
+  align-self: flex-end;
+}

@@ -5,23 +5,19 @@ import '../css/MainPage.css';
 const MainPage = () => {
   const navigate = useNavigate();
 
-  const handleGetStartedClick = () => {
-    navigate("/choose-space"); 
-  };
-
   const handleSignUpClick = () => {
     // Future
   };
 
   return (
-    <div className="main-page">
-      <div className="content-container">
-      <p className="welcome">WELCOME TO</p>
+    <div className="card-page main-page">
+      <button className="btn signup-button" onClick={handleSignUpClick}>Sign Up</button>
+      <div className="card">
+        <p className="welcome">Welcome to</p>
         <h1>FocuSpace</h1>
         <p className="tagline">A space for you to focus</p>
-        <button className="get-started-button" onClick={handleGetStartedClick}>Get Started &nbsp; →</button>
+        <button className="btn" onClick={() => navigate('/choose-space')}>Get Started &nbsp;→</button>
       </div>
-      <button className="signup-button" onClick={handleSignUpClick}>Sign Up</button>
     </div>
   );
 };

@@ -1,0 +1,76 @@
+.duration-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.steppers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 28px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--panel-line);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.stepper button:hover:not(:disabled) {
+  border-color: var(--highlight);
+}
+
+.stepper-value {
+  display: flex;
+  flex-direction: column;
+  width: 58px;
+  text-align: center;
+}
+
+.stepper-value strong {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.stepper-value span {
+  font-size: 13px;
+}
+
+.solo-note {
+  margin: 0;
+  font-size: 17px;
+}
+
+@media (max-width: 480px) {
+  .steppers {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+
+  .stepper {
+    gap: 4px;
+  }
+
+  .stepper button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stepper-value {
+    width: 52px;
+  }
+}

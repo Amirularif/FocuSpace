@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+import '@fontsource-variable/jost/wght.css';
+import '@fontsource-variable/jost/wght-italic.css';
+import './css/theme.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 

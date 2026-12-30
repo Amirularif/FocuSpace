@@ -1,82 +1,43 @@
-@font-face {
-    font-family: 'TTBackward'; 
-    src: url('../Fonts/GlacialIndifference.otf') format('truetype'); 
-  }
-  
-
 .header {
-    display: grid;
-    grid-template-columns: 70% 30%;
-    align-items:flex-start;
-    justify-content:left;
-    padding: 10px 20px;
-    backdrop-filter: blur(3px);
-    height: 85px;
-    background-color: rgba(1, 1, 22, 0.4); 
-    font-family: 'TTBackward', sans-serif; 
-  }
-  
-  .header h1 {
-    align-self: center;
-    justify-self: flex-start;
-    margin-left: 5%;
-    margin-top: 1%;
-    margin-bottom: 2%;
-    font-size: 50px; 
-    color: #e9e7e7;  
-    letter-spacing: 2px;
-    cursor: pointer;
-  }
-
-  .header button {
-    align-self: center;
-    justify-self: flex-end;
-    margin-right: 3%;
-    width: 120px;
-    padding: 10px 20px;  
-    border: none;  
-    background-color: rgba(255, 0, 204, 0.7); 
-    color: white; 
-    font-size: 1rem;
-    letter-spacing: 1px; 
-    cursor: pointer; 
-    outline: none;
-    transition: background-color 0.3s; 
-  }
-  
-  .header button:hover {
-    background-color: #cc0099;
-  }
-
-/* Tablet */
-@media (max-width: 768px) {
-  .header {
-    grid-template-columns: 1fr 1fr;
-    height: auto;
-    padding: 8px 15px;
-  }
-
-  .header h1 {
-    font-size: 35px;
-    margin-left: 2%;
-  }
-
-  .header button {
-    width: 90px;
-    font-size: 0.85rem;
-    padding: 8px 10px;
-  }
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 32px;
+  background-color: var(--panel);
+  backdrop-filter: blur(6px);
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .header h1 {
-    font-size: 26px;
+.header .logo {
+  justify-self: start;
+  color: var(--text);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.header .donate-button {
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    padding: 10px 16px;
   }
 
-  .header button {
-    width: 75px;
-    font-size: 0.75rem;
-    padding: 6px 8px;
+  .header .space-toggle {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .header .space-toggle > * {
+    flex: 1;
+    text-align: center;
+  }
+
+  .header .donate-button {
+    padding: 8px 14px;
   }
 }

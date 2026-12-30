@@ -5,23 +5,15 @@ import '../css/ChooseSpace.css';
 const ChooseSpace = () => {
   const navigate = useNavigate();
 
-  const handleAutoSpaceClick = () => {
-    navigate('/auto-space-settings'); 
-  };
-
-  const handleManualSpaceClick = () => {
-    navigate('/manual-space-settings');
-  };
-
   return (
-    <div className="choose-space">
-      <div className="content-container">
-        <button className="back-button" onClick={() => navigate('/')}>←</button>
+    <div className="card-page choose-space">
+      <div className="card">
+        <button className="back-button" aria-label="Back" onClick={() => navigate('/')}>←</button>
         <h1>FocuSpace</h1>
         <p>let our AI create the perfect space for you</p>
-        <button className="button" onClick={handleAutoSpaceClick}>Auto Space</button>
+        <button className="btn" onClick={() => navigate('/auto-space-settings')}>Auto Space</button>
         <p>or</p>
-        <button className="button" onClick={handleManualSpaceClick}>Manual Space</button>
+        <button className="btn" onClick={() => navigate('/manual-space-settings')}>Manual Space</button>
       </div>
     </div>
   );
