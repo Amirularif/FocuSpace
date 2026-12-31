@@ -3,21 +3,22 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
 import Header from './Header';
 import FocusClock from './FocusClock';
-import quotes from '../Data/quotes.json';
+import { useContent } from '../context/ContentContext';
 import '../css/SpacePage.css';
 
 // Shared by Auto Space and Manual Space: nav bar, clock or timer, and quotes.
 // The sound controls for each space are passed in as children.
 const SpaceLayout = ({ title, children }) => {
+  const { quotes } = useContent();
   const [quoteIndex, setQuoteIndex] = useState(0);
 
   const showQuote = (step) => setQuoteIndex((index) => (index + step + quotes.length) % quotes.length);
 
   // Move on after 30 seconds. Choosing a quote by hand restarts the wait.
   useEffect(() => {
-    const id = setTimeout(() => showQuote(1), 30000);
+    const id = setTimeout(() => setQuoteIndex((quoteIndex + 1) % quotes.length), 30000);
     return () => clearTimeout(id);
-  }, [quoteIndex]);
+  }, [quoteIndex, quotes.length]);
 
   return (
     <div className="space-page">
@@ -27,7 +28,7 @@ const SpaceLayout = ({ title, children }) => {
           <h1 className="space-title">{title}</h1>
           <FocusClock />
           <div className="quote">
-            <p className="quote-display" key={quoteIndex}>{quotes[quoteIndex]}</p>
+            <p className="quote-display" key={quoteIndex}>{quotes[quoteIndex % quotes.length]}</p>
             <div className="quote-buttons">
               <button aria-label="Previous quote" onClick={() => showQuote(-1)}>
                 <FontAwesomeIcon icon={faChevronUp} />

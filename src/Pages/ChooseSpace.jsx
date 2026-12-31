@@ -10,7 +10,7 @@ const ChooseSpace = () => {
       <div className="card">
         <button className="back-button" aria-label="Back" onClick={() => navigate('/')}>←</button>
         <h1>FocuSpace</h1>
-        <p>let our AI create the perfect space for you</p>
+        <p>Pick how you want to focus</p>
         <button className="btn" onClick={() => navigate('/auto-space-settings')}>Auto Space</button>
         <p>or</p>
         <button className="btn" onClick={() => navigate('/manual-space-settings')}>Manual Space</button>

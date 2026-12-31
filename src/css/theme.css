@@ -24,16 +24,16 @@
   --track: rgba(255, 236, 214, 0.3);
 }
 
-[data-theme='beach'] {
-  --panel: rgba(255, 255, 255, 0.8);
-  --panel-line: rgba(10, 60, 80, 0.18);
-  --text: #0d3447;
-  --text-soft: #24566b;
-  --accent: #0b7285;
-  --accent-hover: #095866;
+[data-theme='azure'] {
+  --panel: rgba(255, 255, 255, 0.503);
+  --panel-line: rgba(10, 50, 110, 0.2);
+  --text: #0b2a52;
+  --text-soft: #1f4a80;
+  --accent: #0b5cc2;
+  --accent-hover: #08479a;
   --on-accent: #ffffff;
-  --highlight: #0b7285;
-  --track: rgba(13, 52, 71, 0.25);
+  --highlight: #0b5cc2;
+  --track: rgba(11, 42, 82, 0.25);
 }
 
 [data-theme='forest'] {
@@ -86,8 +86,22 @@ button:disabled {
   position: fixed;
   inset: 0;
   z-index: -1;
+}
+
+/* The new theme fades in on top; the old one stays until the fade is over */
+.backdrop-layer {
+  position: absolute;
+  inset: 0;
   background-position: center;
   background-size: cover;
+  opacity: 0;
+  transition: opacity 0s 0.5s;
+}
+
+.backdrop-layer.active {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.5s;
 }
 
 /* Buttons */

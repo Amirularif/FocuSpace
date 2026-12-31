@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { ContentProvider } from './context/ContentContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { SessionProvider } from './context/SessionContext';
 import ThemePicker from './Components/ThemePicker';
@@ -12,21 +13,23 @@ import ManualSpacePage from './Pages/ManualSpacePage';
 
 function App() {
   return (
-    <ThemeProvider>
-      <SessionProvider>
-        <Router>
-          <Routes>
-            <Route path="/" element={<MainPage />} />
-            <Route path="/choose-space" element={<ChooseSpace />} />
-            <Route path="/auto-space-settings" element={<AutoSpaceSettings />} />
-            <Route path="/manual-space-settings" element={<ManualSpaceSettings />} />
-            <Route path="/auto-space-page" element={<AutoSpacePage />} />
-            <Route path="/manual-space-page" element={<ManualSpacePage />} />
-          </Routes>
-        </Router>
-        <ThemePicker />
-      </SessionProvider>
-    </ThemeProvider>
+    <ContentProvider>
+      <ThemeProvider>
+        <SessionProvider>
+          <Router>
+            <Routes>
+              <Route path="/" element={<MainPage />} />
+              <Route path="/choose-space" element={<ChooseSpace />} />
+              <Route path="/auto-space-settings" element={<AutoSpaceSettings />} />
+              <Route path="/manual-space-settings" element={<ManualSpaceSettings />} />
+              <Route path="/auto-space-page" element={<AutoSpacePage />} />
+              <Route path="/manual-space-page" element={<ManualSpacePage />} />
+            </Routes>
+          </Router>
+          <ThemePicker />
+        </SessionProvider>
+      </ThemeProvider>
+    </ContentProvider>
   );
 }
 

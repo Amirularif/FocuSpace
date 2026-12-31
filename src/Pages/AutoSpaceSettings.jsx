@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DurationPicker, { DEFAULT_MINUTES } from '../Components/DurationPicker';
 import { useSession } from '../context/SessionContext';
-import { THEMES, backgroundUrl, useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/ThemeContext';
+import { layerImages } from '../Components/Backdrop';
 import '../css/Settings.css';
 
 const AutoSpaceSettings = () => {
   const [isTimeStep, setIsTimeStep] = useState(false);
   const [duration, setDuration] = useState(DEFAULT_MINUTES);
-  const { themeId, setThemeId } = useTheme();
+  const { themes, themeId, setThemeId } = useTheme();
   const { startSession } = useSession();
   const navigate = useNavigate();
 
@@ -44,7 +45,7 @@ const AutoSpaceSettings = () => {
           <>
             <h2>What kind of environment do you prefer?</h2>
             <div className="environments" role="group" aria-label="Environments">
-              {THEMES.map((theme) => (
+              {themes.map((theme) => (
                 <button
                   key={theme.id}
                   className="environment"
@@ -53,7 +54,7 @@ const AutoSpaceSettings = () => {
                 >
                   <span
                     className="environment-image"
-                    style={{ backgroundImage: `${backgroundUrl(`${theme.id}-thumb`)}, ${theme.fallback}` }}
+                    style={{ backgroundImage: layerImages(theme.thumb, theme.placeholder, theme.gradient) }}
                   />
                   {theme.name}
                 </button>

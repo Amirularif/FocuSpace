@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPalette } from '@fortawesome/free-solid-svg-icons';
-import { THEMES, useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/ThemeContext';
 import '../css/ThemePicker.css';
 
 const ThemePicker = () => {
-  const { themeId, setThemeId } = useTheme();
+  const { themes, themeId, setThemeId } = useTheme();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
 
@@ -29,14 +29,14 @@ const ThemePicker = () => {
     <div className="theme-picker" ref={rootRef}>
       {open && (
         <div className="theme-menu" role="group" aria-label="Themes">
-          {THEMES.map((theme) => (
+          {themes.map((theme) => (
             <button
               key={theme.id}
               className="theme-option"
               aria-pressed={theme.id === themeId}
               onClick={() => setThemeId(theme.id)}
             >
-              <span className="theme-swatch" style={{ backgroundImage: theme.fallback }} />
+              <span className="theme-swatch" style={{ backgroundImage: theme.gradient }} />
               {theme.name}
             </button>
           ))}
