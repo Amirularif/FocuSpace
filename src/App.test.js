@@ -85,17 +85,34 @@ test('auto space: environment sets the theme, and solo shows the current time', 
   expect(screen.getByRole('timer')).toHaveTextContent('09:05:07');
 });
 
-test('quotes move with the buttons and on their own', () => {
+test('quotes roll with the keyboard, a click and on their own', () => {
   jest.useFakeTimers();
   openAt('/auto-space-page');
-  expect(screen.getByText(quotes[0])).toBeInTheDocument();
-  click('Next quote');
-  expect(screen.getByText(quotes[1])).toBeInTheDocument();
-  click('Previous quote');
-  click('Previous quote');
-  expect(screen.getByText(quotes[quotes.length - 1])).toBeInTheDocument();
+  const roller = screen.getByRole('button', { name: /^quote:/i });
+  const expectQuote = (quote) => expect(roller.getAttribute('aria-label')).toContain(`Quote: ${quote}`);
+  expectQuote(quotes[0]);
+  fireEvent.click(roller);
+  expectQuote(quotes[1]);
+  fireEvent.keyDown(roller, { key: 'ArrowUp' });
+  fireEvent.keyDown(roller, { key: 'ArrowUp' });
+  expectQuote(quotes[quotes.length - 1]);
   act(() => { jest.advanceTimersByTime(30 * 1000); });
-  expect(screen.getByText(quotes[0])).toBeInTheDocument();
+  expectQuote(quotes[0]);
+});
+
+test('the cat wakes up as the timer runs out', () => {
+  jest.useFakeTimers();
+  start15Minutes();
+  const expectCat = (mood) => expect(screen.getByRole('button', { name: `Pet the cat (${mood})` })).toBeInTheDocument();
+  expectCat('asleep');
+  act(() => { jest.advanceTimersByTime((14 * 60 + 1) * 1000); });
+  expectCat('waking up');
+  act(() => { jest.advanceTimersByTime(45 * 1000); });
+  expectCat('awake');
+  act(() => { jest.advanceTimersByTime(15 * 1000); });
+  expectCat('waving');
+  click('Show clock');
+  expectCat('asleep');
 });
 
 test('picker cannot go below 5 minutes or above 8 hours', () => {

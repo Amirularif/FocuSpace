@@ -4,36 +4,29 @@
   min-height: 100vh;
 }
 
-/* Bottom padding keeps content clear of the theme button */
+/* Top padding leaves room for the cat, which is about 0.75 times as tall as it is wide */
 .space-content {
+  --cat-width: clamp(130px, 22.8vh, 250px);
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2.5vh, 24px);
+  gap: clamp(12px, 1.7vh, 18px);
   width: 100%;
-  max-width: 1000px;
+  max-width: 1212px;
   margin: 0 auto;
-  padding: clamp(12px, 2.5vh, 24px) 16px 72px;
+  padding: calc(var(--cat-width) * 0.75) 16px 16px;
 }
 
 .focus-panel {
+  position: relative;
   width: 100%;
-  padding: clamp(14px, 3vh, 30px) 20px;
-  border: 1px solid var(--panel-line);
-  border-radius: 12px;
+  padding: clamp(10px, 2.2vh, 24px) 40px clamp(4px, 0.6vh, 8px);
+  border-radius: 20px;
   background-color: var(--panel);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(12px);
   text-align: center;
-}
-
-.space-title {
-  margin: 0;
-  font-size: clamp(20px, 3vw, 28px);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  margin-right: -0.2em;
 }
 
 .focus-clock {
@@ -45,7 +38,7 @@
 .clock-label {
   margin: clamp(4px, 1.2vh, 14px) 0;
   color: var(--text-soft);
-  font-size: 19px;
+  font-size: clamp(19px, 2.3vh, 24px);
   font-style: italic;
   font-weight: 400;
   letter-spacing: 1px;
@@ -54,7 +47,7 @@
 .time-display {
   display: flex;
   justify-content: center;
-  font-size: clamp(52px, min(13vw, 18vh), 140px);
+  font-size: clamp(52px, min(13vw, 17vh), 185px);
   font-weight: 600;
   line-height: 1;
 }
@@ -84,69 +77,67 @@
   justify-content: center;
   gap: 10px;
   margin-top: clamp(10px, 2.2vh, 22px);
+  font-size: clamp(16px, 1.8vh, 19px);
 }
 
-.quote {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  max-width: 760px;
-  margin: clamp(6px, 1.6vh, 18px) auto 0;
+.clock-actions button {
+  padding: 0.65em 1.1em;
 }
 
-/* Fixed room for two lines, so the buttons stay put between quotes */
-.quote-display {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.8em;
-  margin: 0;
-  padding-left: 46px;
-  font-size: clamp(16px, 2.4vw, 22px);
-  letter-spacing: 1px;
-  line-height: 1.4;
-  animation: quote-in 0.5s ease-in-out;
+.clock-actions .btn {
+  padding: 0.65em 1.6em;
 }
 
-.quote-buttons {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 4px;
+.clock-actions .btn svg {
+  margin-right: 10px;
 }
 
-.quote-buttons button {
-  width: 32px;
-  height: 28px;
-  border: 1px solid var(--panel-line);
-  border-radius: 6px;
-  background: transparent;
-  font-size: 13px;
+.time-progress {
+  width: 100%;
+  height: 3px;
+  margin-top: clamp(12px, 2.1vh, 22px);
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--track);
 }
 
-.quote-buttons button:hover {
-  border-color: var(--highlight);
-}
-
-@keyframes quote-in {
-  from {
-    opacity: 0;
-  }
+.time-progress span {
+  display: block;
+  height: 100%;
+  background-color: var(--highlight);
+  transition: width 0.25s linear;
 }
 
 @media (max-width: 480px) {
-  .quote-display {
-    min-height: 4.2em;
-    padding-left: 0;
+  .focus-panel {
+    padding-right: 16px;
+    padding-left: 16px;
   }
 
   .clock-actions {
     gap: 8px;
   }
 
-  .clock-actions button {
+  .clock-actions button,
+  .clock-actions .btn {
     padding: 8px 12px;
+  }
+}
+
+/* Short screens, such as small laptops */
+@media (max-height: 720px) and (min-width: 861px) {
+  .space-content {
+    --cat-width: 130px;
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+
+  .focus-panel .qr {
+    height: 66px;
+    font-size: 17px;
+  }
+
+  .space-content .sound-player-container {
+    padding: 6px 16px;
   }
 }

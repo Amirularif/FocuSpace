@@ -11,7 +11,7 @@ const AutoSpacePage = () => {
     <SpaceLayout title="Auto Space">
       <section className="auto-player" aria-label="Music">
         {sounds.auto.map((sound) => (
-          <MediaPlayer key={sound.title} title={sound.title} src={sound.src} />
+          <MediaPlayer key={sound.title} title={sound.title} src={sound.src} startAt={sound.startAt} />
         ))}
         <p className="tip">Tips: Adjust the sound as you like ◡̈</p>
       </section>

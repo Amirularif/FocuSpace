@@ -17,7 +17,10 @@ const readTable = async (table, columns) => {
 const buildContent = ({ quotes, sounds, themes }) => {
   const soundsFor = (space) => sounds
     .filter((sound) => sound.space === space)
-    .map((sound) => ({ title: sound.title, src: fileUrl(sound.file_path) }));
+    .map((sound) => {
+      const known = localContent.sounds[space].find((item) => item.title === sound.title);
+      return { title: sound.title, src: fileUrl(sound.file_path), startAt: known?.startAt };
+    });
 
   return {
     quotes: quotes.map((quote) => quote.text),

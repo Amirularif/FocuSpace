@@ -11,7 +11,7 @@ const ManualSpacePage = () => {
     <SpaceLayout title="Manual Space">
       <section className="sound-grid" aria-label="Sounds">
         {sounds.manual.map((sound) => (
-          <MediaPlayer key={sound.title} title={sound.title} src={sound.src} />
+          <MediaPlayer key={sound.title} title={sound.title} src={sound.src} startAt={sound.startAt} />
         ))}
       </section>
     </SpaceLayout>

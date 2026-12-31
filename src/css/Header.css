@@ -1,4 +1,7 @@
+/* Above the page content, so the theme menu can open over it */
 .header {
+  position: relative;
+  z-index: 10;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -25,8 +28,49 @@
   height: 1em;
 }
 
-.header .donate-button {
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   justify-self: end;
+}
+
+.header .donate-button {
+  padding: 10px 20px;
+  border: 1px solid var(--track);
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 500;
+}
+
+.header .donate-button:hover {
+  border-color: var(--highlight);
+}
+
+.header .theme-picker {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}
+
+.header .theme-toggle {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--text);
+  box-shadow: none;
+}
+
+.header .theme-toggle:hover {
+  background-color: var(--control);
+}
+
+/* The header's own blur stops the menu from blurring the page, so stack the color instead */
+.header .theme-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background-image: linear-gradient(var(--panel), var(--panel)), linear-gradient(var(--panel), var(--panel));
 }
 
 @media (max-width: 640px) {

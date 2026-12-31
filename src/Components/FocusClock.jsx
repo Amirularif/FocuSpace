@@ -1,4 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPause, faPlay } from '@fortawesome/free-solid-svg-icons';
+import Cat from './Cat';
 import DurationPicker, { DEFAULT_MINUTES } from './DurationPicker';
 import SessionSummary from './SessionSummary';
 import { getRemaining, useSession } from '../context/SessionContext';
@@ -56,6 +59,12 @@ const FocusClock = () => {
   const seconds = isTimer ? Math.ceil(getRemaining(session) / 1000) : null;
   const isDone = seconds === 0;
 
+  // The cat sleeps while there is no timer, and waves once a session is over
+  let catSeconds = Infinity;
+  if (isTimer) catSeconds = seconds;
+  if (isSummary) catSeconds = 0;
+  const cat = <Cat secondsLeft={catSeconds} />;
+
   let parts;
   if (isTimer) {
     const hours = Math.floor(seconds / 3600);
@@ -94,33 +103,39 @@ const FocusClock = () => {
 
   if (editing) {
     return (
-      <div className="focus-clock">
-        <h2 className="clock-label">How long are you planning to work?</h2>
-        <DurationPicker value={draft} onChange={setDraft} />
-        <div className="clock-actions">
-          <button className="btn-quiet" onClick={() => setEditing(false)}>Cancel</button>
-          <button
-            className="btn"
-            onClick={() => {
-              startSession(draft);
-              setEditing(false);
-            }}
-          >
-            {draft === null ? 'Show clock' : 'Start timer'}
-          </button>
+      <>
+        {cat}
+        <div className="focus-clock">
+          <h2 className="clock-label">How long are you planning to work?</h2>
+          <DurationPicker value={draft} onChange={setDraft} />
+          <div className="clock-actions">
+            <button className="btn-quiet" onClick={() => setEditing(false)}>Cancel</button>
+            <button
+              className="btn"
+              onClick={() => {
+                startSession(draft);
+                setEditing(false);
+              }}
+            >
+              {draft === null ? 'Show clock' : 'Start timer'}
+            </button>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   if (isSummary) {
     return (
-      <SessionSummary
-        worked={session.worked}
-        planned={session.planned}
-        onNewSession={openPicker}
-        onShowClock={() => startSession(null)}
-      />
+      <>
+        {cat}
+        <SessionSummary
+          worked={session.worked}
+          planned={session.planned}
+          onNewSession={openPicker}
+          onShowClock={() => startSession(null)}
+        />
+      </>
     );
   }
 
@@ -128,23 +143,32 @@ const FocusClock = () => {
   if (isTimer) label = isPaused ? 'Paused' : 'Time left';
 
   return (
-    <div className="focus-clock">
-      <h2 className="clock-label" aria-live="polite">{label}</h2>
-      <Digits parts={parts} />
-      <div className="clock-actions">
-        {isTimer ? (
-          <>
-            <button className="btn-quiet" onClick={isPaused ? resumeTimer : pauseTimer}>
-              {isPaused ? 'Resume' : 'Pause'}
-            </button>
-            <button className="btn-quiet" onClick={restartTimer}>Restart</button>
-            <button className="btn-quiet" onClick={endTimer}>End early</button>
-          </>
-        ) : (
-          <button className="btn-quiet" onClick={openPicker}>Set a timer</button>
+    <>
+      {cat}
+      <div className="focus-clock">
+        <h2 className="clock-label" aria-live="polite">{label}</h2>
+        <Digits parts={parts} />
+        <div className="clock-actions">
+          {isTimer ? (
+            <>
+              <button className="btn" onClick={isPaused ? resumeTimer : pauseTimer}>
+                <FontAwesomeIcon icon={isPaused ? faPlay : faPause} />
+                {isPaused ? 'Resume' : 'Pause'}
+              </button>
+              <button className="btn-quiet" onClick={restartTimer}>Restart</button>
+              <button className="btn-quiet" onClick={endTimer}>End early</button>
+            </>
+          ) : (
+            <button className="btn-quiet" onClick={openPicker}>Set a timer</button>
+          )}
+        </div>
+        {isTimer && (
+          <div className="time-progress" aria-hidden="true">
+            <span style={{ width: `${(1 - getRemaining(session) / session.duration) * 100}%` }} />
+          </div>
         )}
       </div>
-    </div>
+    </>
   );
 };
 

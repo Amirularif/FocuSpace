@@ -10,6 +10,9 @@
   --on-accent: #ffffff;
   --highlight: #ff8fd8;
   --track: rgba(255, 255, 255, 0.3);
+  --control: rgba(255, 255, 255, 0.12);
+  --fill-idle: rgba(255, 255, 255, 0.55);
+  --zColor: #ffe3bd;
 }
 
 [data-theme='desert'] {
@@ -22,6 +25,9 @@
   --on-accent: #2e1208;
   --highlight: #ffb066;
   --track: rgba(255, 236, 214, 0.3);
+  --control: rgba(255, 236, 214, 0.13);
+  --fill-idle: rgba(255, 236, 214, 0.55);
+  --zColor: #fff4e6;
 }
 
 [data-theme='azure'] {
@@ -34,6 +40,9 @@
   --on-accent: #ffffff;
   --highlight: #0b5cc2;
   --track: rgba(11, 42, 82, 0.25);
+  --control: rgba(11, 42, 82, 0.13);
+  --fill-idle: rgba(11, 42, 82, 0.5);
+  --zColor: #ffffff;
 }
 
 [data-theme='forest'] {
@@ -46,6 +55,9 @@
   --on-accent: #0d2414;
   --highlight: #a9dd7b;
   --track: rgba(240, 247, 238, 0.28);
+  --control: rgba(240, 247, 238, 0.13);
+  --fill-idle: rgba(240, 247, 238, 0.55);
+  --zColor: #e6f7c8;
 }
 
 *,
@@ -108,11 +120,11 @@ button:disabled {
 .btn {
   padding: 10px 22px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   background-color: var(--accent);
   color: var(--on-accent);
   font-weight: 500;
-  letter-spacing: 1px;
+  letter-spacing: 0.3px;
   transition: background-color 0.3s;
 }
 
@@ -121,32 +133,35 @@ button:disabled {
 }
 
 .btn-quiet {
-  padding: 8px 18px;
-  border: 1px solid var(--panel-line);
-  border-radius: 6px;
-  background: transparent;
-  letter-spacing: 1px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--control);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: background-color 0.3s;
 }
 
 .btn-quiet:hover {
-  border-color: var(--highlight);
+  background-color: var(--track);
 }
 
 /* Two-way toggle */
 .segmented {
   display: inline-flex;
-  padding: 4px;
-  border: 1px solid var(--panel-line);
-  border-radius: 8px;
+  padding: 5px;
+  border-radius: 12px;
+  background-color: var(--control);
 }
 
 .segmented > * {
-  padding: 7px 20px;
+  padding: 9px 22px;
   border: none;
-  border-radius: 5px;
+  border-radius: 9px;
   background: transparent;
   color: var(--text);
-  letter-spacing: 1px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -155,6 +170,16 @@ button:disabled {
 .segmented > [aria-current='page'] {
   background-color: var(--accent);
   color: var(--on-accent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Centered card used by the landing and settings pages */

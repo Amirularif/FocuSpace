@@ -21,11 +21,12 @@ const theme = (id, name, file, gradient) => ({
 
 const localContent = {
   quotes,
+  // startAt (seconds) skips the near-silent opening of a recording
   sounds: {
     auto: [{ title: 'FocuSpace Music', src: autoSpaceMusic }],
     manual: [
       { title: 'Waterfall', src: waterfall },
-      { title: 'Birds', src: birds },
+      { title: 'Birds', src: birds, startAt: 6.4 },
       { title: 'October Rain', src: rain },
       { title: 'Fire place', src: fire },
       { title: 'Crickets', src: crickets },

@@ -1,0 +1,65 @@
+/* The dial needs the lighter accent to stand out on the panel */
+.qr {
+  --accent: var(--highlight);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(84px, 10.5vh, 104px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: clamp(17px, 1.5vw, 21px);
+  letter-spacing: 0.02em;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  perspective: 420px;
+}
+
+.qr:active {
+  cursor: grabbing;
+}
+
+.qr:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: -3px;
+}
+
+.qr-item {
+  position: absolute;
+  inset: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.4;
+  text-wrap: balance;
+  backface-visibility: hidden;
+}
+
+.qr-dial {
+  position: absolute;
+  right: 0;
+  top: calc(50% - 22px);
+  width: 22px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--control);
+  background-image: repeating-linear-gradient(to bottom, var(--accent) 0 2px, transparent 2px 8px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 45%, #000 55%, transparent);
+}
+
+/* Room for the longest quotes on phones */
+@media (max-width: 640px) {
+  .qr {
+    height: 112px;
+    font-size: 16px;
+  }
+
+  .qr-item {
+    inset: 0 30px 0 8px;
+  }
+}

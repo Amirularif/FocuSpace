@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Outlet, Route, Routes } from 'react-router-dom';
 import { ContentProvider } from './context/ContentContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { SessionProvider } from './context/SessionContext';
@@ -11,6 +11,14 @@ import ManualSpaceSettings from './Pages/ManualSpaceSettings';
 import AutoSpacePage from './Pages/AutoSpacePage';
 import ManualSpacePage from './Pages/ManualSpacePage';
 
+// The space pages have the theme button in their header instead
+const CardPages = () => (
+  <>
+    <Outlet />
+    <ThemePicker />
+  </>
+);
+
 function App() {
   return (
     <ContentProvider>
@@ -18,15 +26,16 @@ function App() {
         <SessionProvider>
           <Router>
             <Routes>
-              <Route path="/" element={<MainPage />} />
-              <Route path="/choose-space" element={<ChooseSpace />} />
-              <Route path="/auto-space-settings" element={<AutoSpaceSettings />} />
-              <Route path="/manual-space-settings" element={<ManualSpaceSettings />} />
+              <Route element={<CardPages />}>
+                <Route path="/" element={<MainPage />} />
+                <Route path="/choose-space" element={<ChooseSpace />} />
+                <Route path="/auto-space-settings" element={<AutoSpaceSettings />} />
+                <Route path="/manual-space-settings" element={<ManualSpaceSettings />} />
+              </Route>
               <Route path="/auto-space-page" element={<AutoSpacePage />} />
               <Route path="/manual-space-page" element={<ManualSpacePage />} />
             </Routes>
           </Router>
-          <ThemePicker />
         </SessionProvider>
       </ThemeProvider>
     </ContentProvider>
