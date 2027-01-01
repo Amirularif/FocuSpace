@@ -5,6 +5,17 @@ A calm space for you to focus. Mix ambient sounds, set a timer, and get to work 
 > [!NOTE]
 > I made this project to learn. Have a look around and let me know what you think ◡̈
 
+![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)
+![React Router](https://img.shields.io/badge/React_Router-6.22-CA4245?logo=reactrouter&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-2-3FCF8E?logo=supabase&logoColor=white)
+![howler.js](https://img.shields.io/badge/howler.js-2.2-FF6B35)
+![CSS](https://img.shields.io/badge/CSS-Custom_Properties-663399?logo=css&logoColor=white)
+![Jest](https://img.shields.io/badge/Tested_with-Jest-C21325?logo=jest&logoColor=white)
+![Responsive](https://img.shields.io/badge/Responsive-Phone_to_Desktop-5C6BC0)
+![Themes](https://img.shields.io/badge/Themes-4-CC0099)
+![Cat](https://img.shields.io/badge/Cat-Asleep-F0A05C)
+
 ![Manual Space with a running timer, a sleeping cat and six sounds](docs/manual-space.webp)
 
 ## Features
@@ -23,43 +34,19 @@ Your timer carries on if you switch spaces or refresh the page.
 | --- | --- |
 | ![Landing page](docs/home.webp) | ![Auto Space](docs/auto-space.webp) |
 
-## Built with
+## Tech stack
 
-- [React](https://react.dev) and React Router
-- Plain CSS, with a set of color variables for each theme
-- [howler.js](https://howlerjs.com) for audio
-- [Supabase](https://supabase.com) for the quotes, sounds and themes
+| Area | Tools |
+|------|-------|
+| Framework | React 18.2, JavaScript, Create React App 5 |
+| Navigation | React Router 6 |
+| State | React Context (content, session and theme) |
+| Backend | Supabase (Postgres database and file storage), with built-in copies as a fallback |
+| Audio | howler.js, Web Audio API for the timer chime |
+| Styling | Plain CSS, with custom properties for each theme |
+| Storage | `localStorage` for the theme and cached content, `sessionStorage` for the timer |
+| Animations | CSS animations, inline SVG for the cat |
+| Icons & Fonts | Font Awesome, Jost (`@fontsource-variable/jost`) |
+| Images | WebP, resized with sharp |
+| Tooling | ESLint, Jest, React Testing Library |
 
-## Run it locally
-
-You need [Node.js](https://nodejs.org).
-
-```bash
-git clone https://github.com/Amirularif/FocuSpace.git
-cd FocuSpace
-npm install
-npm start
-```
-
-Then open http://localhost:3000. It works without Supabase, using the quotes, sounds and themes included in the project.
-
-### Connect Supabase (optional)
-
-1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
-2. In the `media` storage bucket, upload the files from `src/Audios` to an `audio` folder, and the files from `public/backgrounds` to a `backgrounds` folder.
-3. Copy `.env.example` to `.env.local` and fill in your project URL and publishable key.
-4. Restart `npm start`.
-
-### Other commands
-
-| Command | What it does |
-| --- | --- |
-| `npm test` | Runs the tests |
-| `npm run build` | Builds the site into `build` |
-| `npm run images -- forest` | Makes web-sized backgrounds from `src/Images/forest.webp` |
-
-## Ideas for later
-
-- Accounts, to save your focus history and favorite mixes
-- An Auto Space that picks sounds to suit your work
-- A way to support the project
