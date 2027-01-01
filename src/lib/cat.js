@@ -1,5 +1,3 @@
-// The sleeping cat, from the design hand-off. Plain DOM code; Components/Cat.jsx wraps it for React.
-// setTimeLeft(seconds) picks the mood: over 60 asleep, 60-16 stirring, 15-1 awake, 0 done.
 const CAT_SVG = `<svg viewBox="40 40 300 220" aria-hidden="true" style="display: block; width: 100%; overflow: visible">
 <g class="fc-move" style="opacity: var(--upTail)"><g class="fc-sway"><path d="M258 240C322 244 334 196 308 166" fill="none" stroke="#fff1e6" stroke-width="24" stroke-linecap="round"></path><path d="M319 192C318 182 314 173 308 166" fill="none" stroke="#f0a05c" stroke-width="24" stroke-linecap="round"></path></g></g>
 <g data-c="breathe">

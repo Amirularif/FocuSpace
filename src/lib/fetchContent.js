@@ -51,8 +51,6 @@ const loadAll = async () => {
   return content;
 };
 
-// What Supabase answered last time, so returning visitors don't wait for it.
-// fetchContent still runs and brings in any changes.
 export const readCachedContent = () => {
   try {
     const rows = JSON.parse(localStorage.getItem(CACHE_KEY));

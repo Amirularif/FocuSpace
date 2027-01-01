@@ -1,5 +1,3 @@
-// The quote roller, from the design hand-off. Plain DOM code; Components/QuoteRoller.jsx wraps it for React.
-// Drag, scroll, click or arrow keys. Neighbouring quotes show only while it turns.
 export function createQuoteRoller(button, quotes, { onChange } = {}) {
   const n = quotes.length, ANGLE = 62, PULL = 56; /* degrees between quotes; pixels dragged per quote */
   button.textContent = '';

@@ -5,13 +5,13 @@ import '../css/MainPage.css';
 const MainPage = () => {
   const navigate = useNavigate();
 
-  const handleSignUpClick = () => {
-    // Future
-  };
+  // Hidden until accounts are ready
+  // const handleSignUpClick = () => {
+  // };
 
   return (
     <div className="card-page main-page">
-      <button className="btn signup-button" onClick={handleSignUpClick}>Sign Up</button>
+      {/* <button className="btn signup-button" onClick={handleSignUpClick}>Sign Up</button> */}
       <div className="card">
         <p className="welcome">Welcome to</p>
         <h1>FocuSpace</h1>

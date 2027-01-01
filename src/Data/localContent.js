@@ -8,7 +8,7 @@ import fire from '../Audios/fire.mp3';
 import crickets from '../Audios/crickets.mp3';
 import cafe from '../Audios/cafe.mp3';
 
-// Images are public/backgrounds/<file>.webp and <file>-thumb.webp (made with: npm run images -- <file>)
+// Images are public/backgrounds/<file>.webp and <file>-thumb.webp
 const theme = (id, name, file, gradient) => ({
   id,
   name,

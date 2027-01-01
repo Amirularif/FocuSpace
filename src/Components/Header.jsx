@@ -15,7 +15,7 @@ const Header = () => (
     </nav>
     <div className="header-actions">
       <ThemePicker />
-      <button className="donate-button">Donation</button>
+      {/* <button className="donate-button">Donation</button> */}
     </div>
   </header>
 );

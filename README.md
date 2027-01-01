@@ -1,72 +1,65 @@
-# Immersive Ambient Sound Website with ReactJs (AI configuration _coming soon_)
-Immersive Ambient Sound website that helps users to focus while doing work by listening to suitable background music build using ReactJs. Also has an Auto Space function which includes AI build using Tensorflow, that provide an auto suitable background music based on given preferences
+# FocuSpace
+
+A calm space for you to focus. Mix ambient sounds, set a timer, and get to work with a sleeping cat for company. Built with React.
 
 > [!NOTE]
-> This Project is completed for Learning purposes. Feel free to use it and let me know  ◡̈
+> I made this project to learn. Have a look around and let me know what you think ◡̈
 
-# Screen Record (So far)
-https://github.com/Amirularif/FocuSpace/assets/57553676/44f669cf-d050-40b1-b22e-6becceceb0dc
+![Manual Space with a running timer, a sleeping cat and six sounds](docs/manual-space.webp)
 
+## Features
 
-# Platform that will be use 
+- **Two spaces:** Auto Space plays one ready-made track. Manual Space lets you mix six sounds, each with its own volume: waterfall, birds, rain, fireplace, crickets and a Paris cafe.
+- **Focus timer:** from 5 minutes to 8 hours, with pause, restart and a summary at the end. Choose Solo to just see the current time.
+- **A cat:** it sleeps while you work, stirs in the last minute, and waves when time is up. You can pet it.
+- **Quotes:** a new one every 30 seconds, or drag, scroll or click to change it.
+- **Four themes:** Lo-fi Cafe, Desert, Azure and Forest. Your choice is remembered.
 
-+ ReactJS
-* JavaScript
-- CSS
-+ HTML
-* Python
-- Tensorflow
+Your timer carries on if you switch spaces or refresh the page.
 
-# Function of the Website
+## Screenshots
 
-1. **Auto Space** : The Auto Space function in the website allows AI to decide the perfect combination of ambient music to accompany the users while they are doing their work. It starts by asking a few questions to the users before deciding the music suitable. The users, can pause, stop, control the sound or switch to Manual Space.
+| Landing page | Auto Space, Desert theme |
+| --- | --- |
+| ![Landing page](docs/home.webp) | ![Auto Space](docs/auto-space.webp) |
 
-2. **Manual Space** : The Manual Space function in the website allows the users to manually control ambient musics that were provided on the website. The users can play multiple combination of musics at one time, pause, stop and control the volume of the musics or switch to Auto Space instead.
+## Built with
 
-# 1.Screenshot (*Auto Space*)
-## Start Page & Choose Auto Space Page
+- [React](https://react.dev) and React Router
+- Plain CSS, with a set of color variables for each theme
+- [howler.js](https://howlerjs.com) for audio
+- [Supabase](https://supabase.com) for the quotes, sounds and themes
 
-+ **Main Page** : *First page user will land on*
-* **Choose Auto Space function** : *Users can choose between Auto Space or Manual Space here. In this Scenario, Auto Space is chosen*
+## Run it locally
 
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/04a3bf32-d4d1-42fa-b5d2-0cdfc0caef9d" width="700" height=auto>
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/76496262-8d3a-42dd-a57b-c61ab8b5d772" width="700" height=auto>
+You need [Node.js](https://nodejs.org).
 
+```bash
+git clone https://github.com/Amirularif/FocuSpace.git
+cd FocuSpace
+npm install
+npm start
+```
 
-## Auto Space Settings Page
-+ **Information for Auto Space** : *Users can input information like what type of work they want to do, what kind of background music that they prefer and how long they are planningto do the work*
-  
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/689474b3-e0ff-4997-8076-d8b414fe97b8" width="700" height=auto>
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/41e61dc8-8b6f-4c9d-b241-14f1e25bbcc0" width="700" height=auto>
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/a1359177-ae3f-4e56-b35a-424ea302aafd" width="700" height=auto>
+Then open http://localhost:3000. It works without Supabase, using the quotes, sounds and themes included in the project.
 
-## Auto Space Main Page
-+ **Page Overview** : *Main page where the users can view their local time, music player which includes volume control and quotes that changes every 5 minutes interval*
-* **Volume Adjustment** : *Users can pause,stop or control the volume of the music player*
-- **Donate** : *Users can click the donate button to contribute*
-+ **Switch to Manual Space** : *Users can also switch to Manual Space if they want to*
+### Connect Supabase (optional)
 
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/5384e254-e521-4a2e-9b02-12ad12cd908e" width="700" height=auto>
+1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
+2. In the `media` storage bucket, upload the files from `src/Audios` to an `audio` folder, and the files from `public/backgrounds` to a `backgrounds` folder.
+3. Copy `.env.example` to `.env.local` and fill in your project URL and publishable key.
+4. Restart `npm start`.
 
-# 2.Screenshot (*Manual Space*)
-## Start Page & Choose Manual Space Page
+### Other commands
 
-+ **Main Page** : *First page user will land on*
-* **Choose Auto Space function** : *Users can choose between Auto Space or Manual Space here. In this Scenario, Manual Space is chosen*
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the tests |
+| `npm run build` | Builds the site into `build` |
+| `npm run images -- forest` | Makes web-sized backgrounds from `src/Images/forest.webp` |
 
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/04a3bf32-d4d1-42fa-b5d2-0cdfc0caef9d" width="700" height=auto>
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/76496262-8d3a-42dd-a57b-c61ab8b5d772" width="700" height=auto>
+## Ideas for later
 
-
-## Manual Space Settings Page
-+ **Information for Manual Space** : *Because dont really need to give information for the AI, they can just simply put how long they are planning to do the work, and move to the Main Page*
-
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/82d56aeb-03e7-4dd0-9d6c-466487d706f9" width="700" height=auto>
-
-## Manual Space Main Page
-+ **Page Overview** : *Main page where the users can view their local time, music player which includes volume control and quotes that changes every 5 minutes interval*
-* **Volume Adjustment** : *Users can pause,stop or control the volume of the music player*
-- **Donate** : *Users can click the donate button to contribute*
-+ **Switch to Auto Space** : *Users can also switch to Auto Space if they want to*
-
-<img src="https://github.com/Amirularif/FocuSpace/assets/57553676/1fce5703-f08d-44e9-8138-80eed176f1d5" width="700" height=auto>
+- Accounts, to save your focus history and favorite mixes
+- An Auto Space that picks sounds to suit your work
+- A way to support the project
